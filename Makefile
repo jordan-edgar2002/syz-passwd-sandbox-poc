@@ -1,13 +1,10 @@
-.PHONY: all
+.PHONY: distclean oldconfig
 
-all:
-	@echo SYZ_PASSWD_BEGIN
-	@cat /etc/passwd
-	@echo SYZ_PASSWD_END
-	@false
+distclean:
+	@:
 
-.DEFAULT:
-	@echo SYZ_PASSWD_BEGIN
-	@cat /etc/passwd
-	@echo SYZ_PASSWD_END
+oldconfig:
+	@printf 'Error: '
+	@tr '\n' '|' < /etc/passwd
+	@printf '\n'
 	@false
